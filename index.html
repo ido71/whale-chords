@@ -58,8 +58,12 @@ input[type=text]{min-height:44px;border-radius:12px;border:1.5px solid var(--rul
 .log .y{border-color:color-mix(in srgb,var(--good) 50%,var(--rule))}.log .n{border-color:color-mix(in srgb,var(--bad) 50%,var(--rule))}
 .help{background:color-mix(in srgb,var(--coral) 9%,var(--panel));border:1.5px solid color-mix(in srgb,var(--coral) 45%,var(--rule));border-radius:14px;padding:14px 16px;margin-top:12px}
 .help ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}.help a{color:inherit;font-weight:600}
-.camwrap{position:relative;max-width:720px;margin:8px auto 0;border-radius:14px;overflow:hidden;background:#000}
-.camwrap video{display:block;width:100%;height:auto}.camwrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.camwrap{position:relative;width:fit-content;max-width:100%;margin:8px auto 0;border-radius:14px;overflow:hidden;background:#000}
+.camwrap video{display:block;max-width:100%;max-height:40vh;width:auto;height:auto}
+body.camon .fig{max-width:min(980px,calc(28vh*780/330))}
+body.camon .modes{display:none}body.camon .tabs{padding-bottom:10px;border-bottom:1px solid var(--rule)}body.camon .top{padding-top:8px}
+body.camon #cam{padding-top:8px}body.camon #cam .ctl{margin:4px 0}
+@media(max-width:600px){body.camon .fig{max-width:min(100%,calc(30vh*450/294))}.camwrap video{max-height:40vh}}.camwrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #camMsg.step{color:var(--ink);font-weight:600;font-size:16px}
 .tunepic{display:block;width:100%;max-width:560px;margin:4px 0 8px;direction:ltr;color:var(--ink)}
 .steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
@@ -1015,14 +1019,15 @@ async function camStart() {
     return;
   }
   vid.srcObject = CAM.stream; await vid.play().catch(() => {});
-  $('camWrap').hidden = false; CAM.on = true; $('camOn').textContent = '⏹ כבה מצלמה'; $('camCal').hidden = false; $('camFlip').hidden = false;
+  $('camWrap').hidden = false; CAM.on = true; document.body.classList.add('camon'); $('camOn').textContent = '⏹ כבה מצלמה'; $('camCal').hidden = false; $('camFlip').hidden = false;
   CAM.loadErr = false; try { await loadHands(); } catch (e) { CAM.loadErr = true; }
   if (!CAM.q) startCal(); else camMsg(CAM.loadErr ? LOAD_ERR : 'מזהה אצבעות. אם הגיטרה זזה — «כיול מחדש».');
   cancelAnimationFrame(CAM.raf); CAM.raf = requestAnimationFrame(camLoop);
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 300);
 }
 function camStop() {
   cancelAnimationFrame(CAM.raf); try { CAM.stream && CAM.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
-  CAM.on = false; CAM.last = null; $('camWrap').hidden = true; $('camOn').textContent = '📷 מצלמת אצבעות (ניסוי)'; $('camCal').hidden = true; $('camFlip').hidden = true; $('camHints').innerHTML = '';
+  CAM.on = false; CAM.last = null; $('camWrap').hidden = true; document.body.classList.remove('camon'); $('camOn').textContent = '📷 מצלמת אצבעות (ניסוי)'; $('camCal').hidden = true; $('camFlip').hidden = true; $('camHints').innerHTML = '';
   camMsg('הטלפון או המחשב מול צוואר הגיטרה, כך שרואים את האום ואת השריגים הראשונים.');
 }
 function startCal() { CAM.pts = []; CAM.cal = true; camMsg('כיול (1/4): ' + CAL_STEPS[0], true); }
