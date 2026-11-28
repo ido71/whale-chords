@@ -68,6 +68,9 @@ body.camon #cam{padding-top:8px}body.camon #cam .ctl{margin:4px 0}
 .tunepic{display:block;width:100%;max-width:560px;margin:4px 0 8px;direction:ltr;color:var(--ink)}
 .steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
 .legend{margin:8px 0;font-size:15px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--coral)}
+#cbPic{display:block;width:100%;max-width:640px;margin:6px auto;direction:ltr;color:var(--ink)}
+.fdot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:6px}
 .howto{background:var(--panel);border:1.5px solid var(--rule);border-radius:14px;padding:10px 14px;margin:10px 0}
 .howto summary{font-weight:600;font-size:16px}.howto svg{display:block;width:100%;max-width:600px;margin:6px auto;direction:ltr;color:var(--ink)}
 .pick{position:fixed;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--whale);padding:14px max(4vw,14px) 20px;box-shadow:0 -8px 30px #0004;z-index:5}
@@ -127,42 +130,21 @@ details{margin-top:8px}summary{cursor:pointer;min-height:32px}
  </section>
 
  <section id="p-prac">
+  <div class="ctl modeSw"><label class="sw"><input type="checkbox" id="beg"> <span>מצב מתחילים: מראה את האצבעות עצמן, בלי מספרים</span></label></div>
   <h2>בחרו אקורדים לתרגול</h2>
   <div class="chips" id="pracChips"></div>
   <div class="ctl">
    <button id="pracPrev">→ הקודם</button><button id="pracNext">הבא ←</button>
    <label class="note"><input type="checkbox" id="pracShuffle"> סדר אקראי</label>
   </div>
-  <details class="howto" id="howto" open>
-   <summary>חדשים בגיטרה? כך קוראים את הציור</summary>
-   <svg viewBox="0 0 660 330" role="img" aria-label="הסבר לדיאגרמת האקורד G, צוואר הגיטרה לרוחב">
-    <g font-family="Heebo" fill="currentColor">
-     <rect x="140" y="62" width="8" height="216"/>
-     <g stroke="currentColor" stroke-opacity=".5" stroke-width="1.6">
-      <line x1="230" x2="230" y1="62" y2="278"/><line x1="320" x2="320" y1="62" y2="278"/><line x1="410" x2="410" y1="62" y2="278"/><line x1="500" x2="500" y1="62" y2="278"/></g>
-     <g stroke="currentColor"><line x1="140" x2="500" y1="70" y2="70" stroke-width="4"/><line x1="140" x2="500" y1="110" y2="110" stroke-width="3.4"/><line x1="140" x2="500" y1="150" y2="150" stroke-width="2.8"/>
-      <line x1="140" x2="500" y1="190" y2="190" stroke-width="2.2"/><line x1="140" x2="500" y1="230" y2="230" stroke-width="1.7"/><line x1="140" x2="500" y1="270" y2="270" stroke-width="1.2"/></g>
-     <g fill="none" stroke="currentColor" stroke-width="2"><circle cx="118" cy="150" r="8"/><circle cx="118" cy="190" r="8"/><circle cx="118" cy="230" r="8"/></g>
-     <g fill="#ff6b4a"><circle cx="365" cy="70" r="15"/><circle cx="275" cy="110" r="15"/><circle cx="365" cy="270" r="15"/></g>
-     <g fill="#fff" font-weight="700" font-size="16" text-anchor="middle"><text x="365" y="76">2</text><text x="275" y="116">1</text><text x="365" y="276">3</text></g>
-     <g font-size="14" text-anchor="middle"><text x="185" y="46">שריג 1</text><text x="275" y="46">שריג 2</text><text x="365" y="46">שריג 3</text><text x="455" y="46">שריג 4</text></g>
-     <g font-size="14" text-anchor="start"><text x="514" y="75">6 · העבה</text><text x="514" y="115">5</text><text x="514" y="155">4</text><text x="514" y="195">3</text><text x="514" y="235">2</text><text x="514" y="275">1 · הדק</text></g>
-     <g font-size="14" text-anchor="end"><text x="100" y="75">ראש</text><text x="100" y="93">הגיטרה ←</text>
-      <text x="100" y="155">○ =</text><text x="100" y="173">פתוח</text></g>
-     <g font-size="14" text-anchor="middle"><text x="144" y="304">קו עבה = תחילת הצוואר</text><text x="330" y="304">● = לוחצים כאן · המספר = איזו אצבע</text></g>
-    </g>
-   </svg>
-   <ul class="steps">
-    <li><b>הציור הוא צוואר הגיטרה כמו שרואים אותו כשמסתכלים למטה תוך כדי נגינה</b>: הראש של הגיטרה משמאל, גוף הגיטרה מימין.</li>
-    <li><b>הקווים לרוחב הם 6 המיתרים.</b> למעלה המיתר העבה (6), הכי קרוב לפנים שלכם. למטה הדק (1).</li>
-    <li><b>הקו העבה משמאל</b> הוא תחילת הצוואר. כל משבצת ימינה ממנו היא שריג אחד: שריג 1, 2, 3…</li>
-    <li><b>עיגול כתום עם מספר</b>: לוחצים שם על המיתר, בתוך הריבוע ולא על הקו, עם האצבע שבמספר: <b>1 מורה · 2 אמה · 3 קמיצה · 4 זרת</b>.</li>
-    <li><b>○ משמאל למיתר</b>: הוא מצלצל פתוח, בלי לחיצה. <b>✕</b>: לא פורטים עליו.</li>
-    <li><b>באקורד G:</b> אמה על המיתר העבה בשריג 3, מורה על מיתר 5 בשריג 2, קמיצה על המיתר הדק בשריג 3. ואז פורטים על כל ששת המיתרים.</li>
-   </ul>
-  </details>
-  <p class="legend"><b>המספרים בעיגולים הם האצבעות:</b> 1 מורה · 2 אמה · 3 קמיצה · 4 זרת. עיגול ריק משמאל = מיתר פתוח, ✕ = לא פורטים על המיתר. פס = אצבע אחת לוחצת על כמה מיתרים.</p>
-  <p class="note">שלוש פריטות נכונות ברצף מעבירות לאקורד הבא. פרטו פעם אחת, חכו לתשובה, ואז שוב.</p>
+  <p class="legend" id="legend"></p>  <p class="note">שלוש פריטות נכונות ברצף מעבירות לאקורד הבא. פרטו פעם אחת, חכו לתשובה, ואז שוב.</p>
+ </section>
+
+ <section id="chordBox" hidden>
+  <h2 id="cbTitle"></h2>
+  <svg id="cbPic" viewBox="0 0 660 320" role="img"></svg>
+  <ul class="steps" id="cbSteps"></ul>
+  <p class="note">ראש הגיטרה משמאל, המיתר העבה למעלה — כמו שרואים את הגיטרה כשמסתכלים עליה למטה.</p>
  </section>
 
  <section id="p-song" hidden>
@@ -717,10 +699,10 @@ const DEMO = [
   { id: 'd2', title: 'ארבעת האקורדים: Am · F · C · G', capo: 0, sections: [{ n: 'סיבוב', c: ['Am', 'F', 'C', 'G'] }], form: [0, 0] },
   { id: 'd3', title: 'בלוז ב-A', capo: 0, sections: [{ n: '12 תיבות', c: ['A7', 'A7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E7', 'D7', 'A7', 'E7'] }], form: [0] },
 ];
-const S = Object.assign({ mode: 'prac', pracSel: ['G', 'C', 'D', 'Em', 'Am'], pracI: 0, shuffle: false, songs: DEMO, songId: 'd1', songI: 0, follow: true, gain: 1 }, store.get('state', {}));
+const S = Object.assign({ beginner: true, mode: 'prac', pracSel: ['G', 'C', 'D', 'Em', 'Am'], pracI: 0, shuffle: false, songs: DEMO, songId: 'd1', songI: 0, follow: true, gain: 1 }, store.get('state', {}));
 if (!Array.isArray(S.songs) || !S.songs.length) S.songs = DEMO;
 const T = { streak: 0, fb: null, heard: null, tuner: null, undo: [], listening: false, clipMode: false };
-const save = () => store.set('state', { pracSel: S.pracSel, pracI: S.pracI, shuffle: S.shuffle, songs: S.songs, songId: S.songId, songI: S.songI, follow: S.follow, gain: S.gain });
+const save = () => store.set('state', { beginner: S.beginner, pracSel: S.pracSel, pracI: S.pracI, shuffle: S.shuffle, songs: S.songs, songId: S.songId, songI: S.songI, follow: S.follow, gain: S.gain });
 const song = () => S.songs.find(s => s.id === S.songId) || S.songs[0];
 const seq = sg => sg.form.flatMap(si => sg.sections[si].c.map((c, j) => ({ si, j, c })));
 const tr = sg => sg.transpose || 0;
@@ -743,6 +725,21 @@ function target() {
 // ------------------------------------------------------------ whale screen
 const svg = $('whale'); let lastSpout = '';
 const NARROW = matchMedia('(max-width: 600px)'); NARROW.addEventListener ? NARROW.addEventListener('change', () => screen()) : NARROW.addListener(() => screen());
+const FCOL = { 1: '#4cc9f0', 2: '#7bd88f', 3: '#ffb547', 4: '#c58cff' };
+const FNAME = { 1: 'מורה', 2: 'אמה', 3: 'קמיצה', 4: 'זרת' };
+// a finger drawn from below the neck up to the string it presses
+function fingerShape(x, yTip, yBase, w, n, label) {
+  return `<rect x="${x - w / 2}" y="${yTip - w / 2}" width="${w}" height="${yBase - yTip + w / 2}" rx="${w / 2}" fill="${FCOL[n]}" fill-opacity=".92" stroke="#0b1f2d" stroke-opacity=".35"/>` +
+    `<ellipse cx="${x}" cy="${yTip - w * 0.05}" rx="${w * 0.28}" ry="${w * 0.2}" fill="#fff" fill-opacity=".55"/>` + (label || '');
+}
+function fingerList(sh, fg) {   // one entry per finger: [fret, topmost string index, finger], spread when sharing a fret
+  const seen = new Map();
+  sh.forEach((f, s) => { if (f > 0 && fg.f[s] > 0 && !seen.has(fg.f[s])) seen.set(fg.f[s], [f, s, fg.f[s]]); });
+  const list = [...seen.values()], byFret = {};
+  list.forEach(p => (byFret[p[0]] = byFret[p[0]] || []).push(p));
+  return list.map(p => { const same = byFret[p[0]].sort((u, v) => u[2] - v[2]); const k = same.indexOf(p); return [...p, same.length > 1 ? k - (same.length - 1) / 2 : 0]; })
+    .sort((p, q) => p[1] - q[1]);
+}
 function diag(sh, x0, y0) {
   // the neck as the player sees it looking down: head on the left, thick string (6) on top
   const w = 104, h = 80, fx = w / 4, sy = h / 5; const fr = sh.filter(f => f > 0); let base = 1;
@@ -752,11 +749,14 @@ function diag(sh, x0, y0) {
   for (let k = 0; k <= 4; k++) o += `<line x1="${x0 + k * fx}" x2="${x0 + k * fx}" y1="${y0}" y2="${y0 + h}" stroke="#6f8ea3" stroke-width="1.2"/>`;
   for (let s = 0; s < 6; s++) o += `<line x1="${x0}" x2="${x0 + w}" y1="${Y(s)}" y2="${Y(s)}" stroke="#a9c0cf" stroke-width="${1.9 - s * .2}"/>`;
   const fg = E.fingers(sh);
-  if (fg.barre) { const x = X(fg.barre.fret); o += `<rect x="${x - 8.5}" y="${Y(fg.barre.from) - 8.5}" width="17" height="${(fg.barre.to - fg.barre.from) * sy + 17}" rx="8.5" fill="#ff6b4a"/>`; }
+  if (fg.barre && !S.beginner) { const x = X(fg.barre.fret); o += `<rect x="${x - 8.5}" y="${Y(fg.barre.from) - 8.5}" width="17" height="${(fg.barre.to - fg.barre.from) * sy + 17}" rx="8.5" fill="#ff6b4a"/>`; }
   sh.forEach((f, s) => { const y = Y(s);
     if (f < 0) o += `<text x="${x0 - 13}" y="${y + 4}" text-anchor="middle" font-size="11" fill="#ff8a6e" font-family="Heebo">✕</text>`;
     else if (f === 0) o += `<circle cx="${x0 - 13}" cy="${y}" r="4.2" fill="none" stroke="#e6eef3" stroke-width="1.5"/>`;
-    else { const x = X(f); o += `<circle cx="${x}" cy="${y}" r="8" fill="#ff6b4a"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" font-family="Heebo">${fg.f[s] > 0 ? fg.f[s] : ''}</text>`; } });
+    else if (!S.beginner) { const x = X(f); o += `<circle cx="${x}" cy="${y}" r="8" fill="#ff6b4a"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" font-family="Heebo">${fg.f[s] > 0 ? fg.f[s] : ''}</text>`; } });
+  if (S.beginner) {   // fingers come up from below the neck; draw the ones reaching higher strings first
+    fingerList(sh, fg).forEach(([f, s, n, off]) => { o += fingerShape(X(f) + off * 9, Y(s), y0 + h + 9, 12, n); });
+  }
   return o;
 }
 const T_ = (x, y, s, fill, txt, extra = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${fill}" font-family="Heebo" ${extra}>${esc(txt)}</text>`;
@@ -827,6 +827,44 @@ function screen() {
  <text x="384" y="237" font-size="${fbt.length > 44 ? 13 : 15}" font-weight="600" fill="#fff" font-family="Heebo" text-anchor="middle" direction="rtl">${esc(fbt)}</text>`;
 }
 
+// ------------------------------------------------------------ beginner chord box
+const SNAME = { 6: 'המיתר העבה (6)', 5: 'מיתר 5', 4: 'מיתר 4', 3: 'מיתר 3', 2: 'מיתר 2', 1: 'המיתר הדק (1)' };
+function chordBox() {
+  const t = (S.mode === 'prac' || S.mode === 'song') ? target() : null;
+  $('chordBox').hidden = !t || !S.beginner; if (!t || !S.beginner) return;
+  const sh = t.shape, fg = E.fingers(sh), name = t.ch.transposed(-t.capo).name;
+  const fr = sh.filter(f => f > 0); const base = fr.length && Math.max(...fr) > 4 ? Math.min(...fr) : 1;
+  const X = f => 140 + (f - base + .5) * 90, Y = s => 60 + s * 40;
+  let o = `<g font-family="Heebo" fill="currentColor">`;
+  o += base === 1 ? `<rect x="136" y="52" width="8" height="216"/>` : `<text x="185" y="36" font-size="14" text-anchor="middle">שריג ${base}</text>`;
+  for (let k = 1; k <= 4; k++) o += `<line x1="${140 + k * 90}" x2="${140 + k * 90}" y1="52" y2="268" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6"/>`;
+  for (let s = 0; s < 6; s++) o += `<line x1="140" x2="500" y1="${Y(s)}" y2="${Y(s)}" stroke="currentColor" stroke-width="${4 - s * .55}"/>`;
+  for (let k = 0; k < 4; k++) o += `<text x="${185 + k * 90}" y="36" font-size="13" text-anchor="middle" fill-opacity=".7">${base === 1 || k ? 'שריג ' + (base + k) : ''}</text>`;
+  sh.forEach((f, s) => { if (f === 0) o += `<circle cx="116" cy="${Y(s)}" r="8" fill="none" stroke="currentColor" stroke-width="2"/>`; else if (f < 0) o += `<text x="116" y="${Y(s) + 6}" font-size="18" text-anchor="middle" fill="#e0443a">✕</text>`; });
+  for (let s = 0; s < 6; s++) o += `<text x="514" y="${Y(s) + 5}" font-size="13" fill-opacity=".75">${6 - s}</text>`;
+  fingerList(sh, fg).forEach(([f, s, n, off]) => {
+    const x = X(f) + off * 32;
+    o += fingerShape(x, Y(s), 300, 26, n, `<text x="${x + (off < 0 ? -17 : 17)}" y="${Y(s) - 12}" font-size="14" font-weight="700" text-anchor="${off < 0 ? 'end' : 'start'}">${FNAME[n]}</text>`);
+  });
+  $('cbPic').innerHTML = o + '</g>';
+  $('cbPic').setAttribute('aria-label', 'איך מחזיקים את ' + name);
+  $('cbTitle').textContent = 'איך מחזיקים ' + name + (t.capo ? ` (קפו בשריג ${t.capo})` : '');
+  // words
+  const steps = [], byFinger = {};
+  sh.forEach((f, s) => { if (f > 0 && fg.f[s] > 0) (byFinger[fg.f[s]] = byFinger[fg.f[s]] || []).push([6 - s, f]); });
+  Object.keys(byFinger).sort().forEach(n => { const p = byFinger[n];
+    let where;
+    if (p.length > 1 && fg.barre && +n === 1) { const hi = 6 - fg.barre.from, lo = 6 - fg.barre.to; where = hi === 6 && lo === 1 ? `שוכבת לרוחב על כל המיתרים בשריג ${fg.barre.fret}` : `שוכבת לרוחב על מיתרים ${hi} עד ${lo} בשריג ${fg.barre.fret}`; }
+    else if (p.length > 1) where = `לוחצת על מיתרים ${p.map(q => q[0]).join(', ')} בשריג ${p[0][1]}`;
+    else where = `${SNAME[p[0][0]]}, שריג ${p[0][1]}`;
+    steps.push(`<span class="fdot" style="background:${FCOL[n]}"></span><b>${FNAME[n]}</b>: ${where}`); });
+  const open = sh.map((f, s) => f === 0 ? 6 - s : null).filter(x => x), mute = sh.map((f, s) => f < 0 ? 6 - s : null).filter(x => x);
+  if (open.length) steps.push(`○ ${open.length > 1 ? 'מיתרים ' + open.join(', ') + ' פתוחים' : SNAME[open[0]] + ' פתוח'} — לא נוגעים בהם, הם צריכים לצלצל.`);
+  if (mute.length) steps.push(`✕ ${mute.length > 1 ? 'לא פורטים על מיתרים ' + mute.join(', ') : 'לא פורטים על ' + SNAME[mute[0]]} — מתחילים לפרוט מ${SNAME[Math.max(...sh.map((f, s) => f >= 0 ? 6 - s : 0))]}.`);
+  steps.push('לוחצים עם קצה האצבע, קרוב לשריג שמימין לה, ופורטים פעם אחת.');
+  $('cbSteps').innerHTML = steps.map(x => `<li>${x}</li>`).join('');
+}
+
 // ------------------------------------------------------------ panels
 function render() {
   for (const m of ['prac', 'song', 'free', 'tune']) { $('t-' + m).setAttribute('aria-pressed', S.mode === m); $('p-' + m).hidden = S.mode !== m; }
@@ -849,6 +887,10 @@ function render() {
     const list = S.songs.slice().sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0));
     $('lib').innerHTML = list.map(s => `<button class="${s.id === sg.id ? 'on' : ''}" data-id="${esc(s.id)}"><span>${s.fav ? '★ ' : ''}${esc(s.title)}</span><span class="note">${s.sections.reduce((n, x) => n + x.c.length, 0)} אקורדים</span></button>`).join('');
   }
+  $('beg').checked = !!S.beginner;
+  $('legend').innerHTML = S.beginner ? 'במצב מתחילים כל אצבע מצוירת בצבע משלה: <span class="fdot" style="background:#4cc9f0"></span>מורה <span class="fdot" style="background:#7bd88f"></span>אמה <span class="fdot" style="background:#ffb547"></span>קמיצה <span class="fdot" style="background:#c58cff"></span>זרת.'
+    : '<b>המספרים בעיגולים הם האצבעות:</b> 1 מורה · 2 אמה · 3 קמיצה · 4 זרת. ○ משמאל = מיתר פתוח, ✕ = לא פורטים. פס = אצבע אחת על כמה מיתרים.';
+  chordBox();
   $('gainV').textContent = '×' + S.gain; $('gain').value = S.gain;
   screen(); save();
 }
@@ -859,8 +901,7 @@ $('pracChips').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) 
   T.streak = 0; T.fb = null; render(); };
 const pracMove = d => { if (S.shuffle && S.pracSel.length > 1) { let n; do n = Math.floor(Math.random() * S.pracSel.length); while (n === S.pracI % S.pracSel.length); S.pracI = n; } else S.pracI += d; T.streak = 0; T.fb = null; render(); };
 $('pracNext').onclick = () => pracMove(1); $('pracPrev').onclick = () => pracMove(-1);
-$('howto').ontoggle = e => store.set('howto', $('howto').open);
-if (store.get('howto', true) === false) $('howto').open = false;
+$('beg').onchange = e => { S.beginner = e.target.checked; render(); };
 $('pracShuffle').onchange = e => { S.shuffle = e.target.checked; render(); };
 const songMove = d => { S.songI += d; T.fb = null; render(); };
 $('sNext').onclick = () => songMove(1); $('sPrev').onclick = () => songMove(-1);
