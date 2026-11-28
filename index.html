@@ -67,6 +67,7 @@ body.camon #cam{padding-top:8px}body.camon #cam .ctl{margin:4px 0}
 #camMsg.step{color:var(--ink);font-weight:600;font-size:16px}
 .tunepic{display:block;width:100%;max-width:560px;margin:4px 0 8px;direction:ltr;color:var(--ink)}
 .steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.legend{margin:8px 0;font-size:15px}
 .pick{position:fixed;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--whale);padding:14px max(4vw,14px) 20px;box-shadow:0 -8px 30px #0004;z-index:5}
 .pick[hidden]{display:none}
 details{margin-top:8px}summary{cursor:pointer;min-height:32px}
@@ -130,6 +131,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:32px}
    <button id="pracPrev">→ הקודם</button><button id="pracNext">הבא ←</button>
    <label class="note"><input type="checkbox" id="pracShuffle"> סדר אקראי</label>
   </div>
+  <p class="legend"><b>המספרים בעיגולים הם האצבעות:</b> 1 מורה · 2 אמה · 3 קמיצה · 4 זרת. עיגול ריק למעלה = מיתר פתוח, ✕ = לא פורטים על המיתר. פס = אצבע אחת לוחצת על כמה מיתרים.</p>
   <p class="note">שלוש פריטות נכונות ברצף מעבירות לאקורד הבא. פרטו פעם אחת, חכו לתשובה, ואז שוב.</p>
  </section>
 
@@ -293,6 +295,43 @@ const WhaleEngine = (() => {
       }
     }
     return null;
+  }
+  // which finger presses each string (1 index, 2 middle, 3 ring, 4 pinky; 0 open; -1 muted)
+  const FINGERS = {
+    '-1,3,2,0,1,0': [-1, 3, 2, 0, 1, 0], '-1,3,2,3,1,0': [-1, 3, 2, 4, 1, 0], '-1,3,2,0,0,0': [-1, 3, 2, 0, 0, 0],
+    '-1,-1,0,2,3,2': [-1, -1, 0, 1, 3, 2], '-1,-1,0,2,3,1': [-1, -1, 0, 2, 3, 1], '-1,-1,0,2,1,2': [-1, -1, 0, 2, 1, 3],
+    '-1,-1,0,2,3,3': [-1, -1, 0, 1, 3, 4], '-1,-1,0,2,3,0': [-1, -1, 0, 1, 3, 0], '-1,-1,0,2,1,1': [-1, -1, 0, 2, 1, 1],
+    '-1,-1,0,2,2,2': [-1, -1, 0, 1, 2, 3],
+    '0,2,2,1,0,0': [0, 2, 3, 1, 0, 0], '0,2,2,0,0,0': [0, 2, 3, 0, 0, 0], '0,2,0,1,0,0': [0, 2, 0, 1, 0, 0],
+    '0,2,0,0,0,0': [0, 2, 0, 0, 0, 0], '0,2,2,2,0,0': [0, 2, 3, 4, 0, 0], '0,2,2,-1,-1,-1': [0, 2, 3, -1, -1, -1],
+    '-1,-1,3,2,1,0': [-1, -1, 3, 2, 1, 0],
+    '3,2,0,0,0,3': [2, 1, 0, 0, 0, 3], '3,2,0,0,0,1': [3, 2, 0, 0, 0, 1],
+    '-1,0,2,2,2,0': [-1, 0, 1, 2, 3, 0], '-1,0,2,2,1,0': [-1, 0, 2, 3, 1, 0], '-1,0,2,0,2,0': [-1, 0, 2, 0, 3, 0],
+    '-1,0,2,0,1,0': [-1, 0, 2, 0, 1, 0], '-1,0,2,1,2,0': [-1, 0, 2, 1, 3, 0], '-1,0,2,2,3,0': [-1, 0, 1, 2, 3, 0],
+    '-1,0,2,2,0,0': [-1, 0, 1, 2, 0, 0], '-1,0,2,2,-1,-1': [-1, 0, 1, 2, -1, -1],
+    '-1,2,1,2,0,2': [-1, 2, 1, 3, 0, 4],
+  };
+  function fingers(sh) {
+    const key = sh.join(',');
+    if (FINGERS[key]) return { f: FINGERS[key].slice(), barre: null };
+    const out = sh.map(x => x < 0 ? -1 : 0);
+    const pressed = sh.map((f, i) => [f, i]).filter(([f]) => f > 0);
+    if (!pressed.length) return { f: out, barre: null };
+    const m = Math.min(...pressed.map(p => p[0]));
+    const atMin = pressed.filter(p => p[0] === m);
+    const noOpen = !sh.some(x => x === 0);
+    let barre = null, next = 1, rest = pressed;
+    if (noOpen && atMin.length >= 2) {           // index finger lies across the lowest fret
+      atMin.forEach(([, i]) => out[i] = 1);
+      barre = { fret: m, from: Math.min(...atMin.map(p => p[1])), to: Math.max(...atMin.map(p => p[1])) };
+      rest = pressed.filter(p => p[0] !== m); next = 2;
+    }
+    // a finger per fret away from the lowest one, squeezed so the last ones still fit in 4
+    rest.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([f, i], k) => {
+      const want = Math.max(next, f - m + 1), left = rest.length - k - 1;
+      out[i] = Math.max(next, Math.min(want, 4 - left)); next = out[i] + 1;
+    });
+    return { f: out, barre };
   }
   const shapeTones = sh => new Set(sh.map((f, s) => f >= 0 ? mod(OPEN_STRINGS[s] + f) : null).filter(x => x != null));
   const shapeNotes = sh => sh.map((f, s) => f >= 0 ? [s, OPEN_STRINGS[s] + f] : null).filter(Boolean);
@@ -547,7 +586,7 @@ const WhaleEngine = (() => {
     return { freq: f, note: DISPLAY[mod(m)] + (Math.floor(m / 12) - 1), cents: (midi - m) * 100, string: 6 - bi, midi };
   }
 
-  return { P, DISPLAY, OPEN_STRINGS, TYPES, Chord, parse, isChord, fingering, shapeNotes, shapeTones,
+  return { P, DISPLAY, OPEN_STRINGS, TYPES, Chord, parse, isChord, fingering, fingers, shapeNotes, shapeTones,
     analyse, detect, verify, hintHe, OnsetTracker, tune, magSpectrum, noteRatios, mod };
 })();
 if (typeof module !== 'undefined') module.exports = WhaleEngine;
@@ -680,7 +719,10 @@ function diag(sh, x0, y0) {
   let o = base === 1 ? `<rect x="${x0}" y="${y0 - 4}" width="${w}" height="5" fill="#e6eef3"/>` : `<text x="${x0 - 8}" y="${y0 + fy / 2 + 5}" text-anchor="end" font-size="14" fill="#9fb6c6" font-family="Heebo">${base}</text>`;
   for (let k = 0; k <= 4; k++) o += `<line x1="${x0}" x2="${x0 + w}" y1="${y0 + k * fy}" y2="${y0 + k * fy}" stroke="#6f8ea3" stroke-width="1.2"/>`;
   for (let s = 0; s < 6; s++) o += `<line x1="${x0 + s * sx}" x2="${x0 + s * sx}" y1="${y0}" y2="${y0 + h}" stroke="#a9c0cf" stroke-width="${1.6 - s * .15}"/>`;
-  sh.forEach((f, s) => { const x = x0 + s * sx; if (f < 0) o += `<text x="${x}" y="${y0 - 9}" text-anchor="middle" font-size="12" fill="#ff8a6e" font-family="Heebo">✕</text>`; else if (f === 0) o += `<circle cx="${x}" cy="${y0 - 13}" r="4.5" fill="none" stroke="#e6eef3" stroke-width="1.5"/>`; else o += `<circle cx="${x}" cy="${y0 + (f - base + .5) * fy}" r="7.5" fill="#ff6b4a"/>`; });
+  const fg = E.fingers(sh);
+  if (fg.barre) { const y = y0 + (fg.barre.fret - base + .5) * fy; o += `<rect x="${x0 + fg.barre.from * sx - 8.5}" y="${y - 8.5}" width="${(fg.barre.to - fg.barre.from) * sx + 17}" height="17" rx="8.5" fill="#ff6b4a"/>`; }
+  sh.forEach((f, s) => { const x = x0 + s * sx; if (f < 0) o += `<text x="${x}" y="${y0 - 9}" text-anchor="middle" font-size="12" fill="#ff8a6e" font-family="Heebo">✕</text>`; else if (f === 0) o += `<circle cx="${x}" cy="${y0 - 13}" r="4.5" fill="none" stroke="#e6eef3" stroke-width="1.5"/>`;
+    else { const y = y0 + (f - base + .5) * fy; o += `<circle cx="${x}" cy="${y}" r="8.5" fill="#ff6b4a"/><text x="${x}" y="${y + 4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Heebo">${fg.f[s] > 0 ? fg.f[s] : ''}</text>`; } });
   return o;
 }
 const T_ = (x, y, s, fill, txt, extra = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${fill}" font-family="Heebo" ${extra}>${esc(txt)}</text>`;
