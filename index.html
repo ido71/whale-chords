@@ -69,7 +69,10 @@ body.camon #cam{padding-top:8px}body.camon #cam .ctl{margin:4px 0}
 .steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
 .legend{margin:8px 0;font-size:15px}
 .sw{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--coral)}
-#cbPic{display:block;width:100%;max-width:640px;margin:6px auto;direction:ltr;color:var(--ink)}
+.cbrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+#cbPic{display:block;flex:1 1 380px;width:100%;max-width:640px;margin:6px 0;direction:ltr;color:var(--ink)}
+.hand{flex:0 0 220px;width:220px;max-width:100%;margin:0 auto;text-align:center}.hand svg{display:block;width:100%;max-width:210px;margin:auto;direction:ltr;color:var(--ink)}
+.hand figcaption{font-size:13px;color:var(--muted)}
 .fdot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:6px}
 .howto{background:var(--panel);border:1.5px solid var(--rule);border-radius:14px;padding:10px 14px;margin:10px 0}
 .howto summary{font-weight:600;font-size:16px}.howto svg{display:block;width:100%;max-width:600px;margin:6px auto;direction:ltr;color:var(--ink)}
@@ -142,7 +145,24 @@ details{margin-top:8px}summary{cursor:pointer;min-height:32px}
 
  <section id="chordBox" hidden>
   <h2 id="cbTitle"></h2>
-  <svg id="cbPic" viewBox="0 0 660 320" role="img"></svg>
+  <div class="cbrow">
+   <svg id="cbPic" viewBox="0 0 660 320" role="img"></svg>
+   <figure class="hand">
+    <svg viewBox="0 0 240 280" role="img" aria-label="כף יד שמאל פרושה: זרת, קמיצה, אמה, מורה ואגודל">
+     <g stroke="#7a5236" stroke-opacity=".45" stroke-width="1.5">
+      <rect x="44" y="96" width="26" height="78" rx="13" fill="#c58cff" transform="rotate(-12 57 160)"/>
+      <rect x="78" y="56" width="28" height="112" rx="14" fill="#ffb547" transform="rotate(-4 92 160)"/>
+      <rect x="112" y="42" width="29" height="124" rx="14.5" fill="#7bd88f"/>
+      <rect x="147" y="58" width="28" height="110" rx="14" fill="#4cc9f0" transform="rotate(6 161 160)"/>
+      <rect x="172" y="132" width="28" height="80" rx="14" fill="#e8d2bd" transform="rotate(48 186 200)"/>
+      <path d="M42 170 C40 150 52 144 70 146 C100 150 150 148 178 146 C192 146 196 158 194 176 C192 228 164 258 118 258 C70 256 44 226 42 170 Z" fill="#f2cfb1"/></g>
+     <g fill="#fff" fill-opacity=".55"><ellipse cx="50" cy="110" rx="7" ry="5" transform="rotate(-12 57 160)"/><ellipse cx="92" cy="70" rx="7.5" ry="5"/><ellipse cx="126.5" cy="56" rx="7.5" ry="5"/><ellipse cx="161" cy="72" rx="7.5" ry="5" transform="rotate(6 161 160)"/></g>
+     <g font-family="Heebo" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">
+      <text x="44" y="82">זרת</text><text x="88" y="40">קמיצה</text><text x="127" y="26">אמה</text><text x="172" y="44">מורה</text><text x="214" y="148" font-weight="400" fill-opacity=".7">אגודל</text></g>
+    </svg>
+    <figcaption>יד שמאל, כף היד אליכם. האגודל נשאר מאחורי הצוואר ולא לוחץ על המיתרים.</figcaption>
+   </figure>
+  </div>
   <ul class="steps" id="cbSteps"></ul>
   <p class="note">ראש הגיטרה משמאל, המיתר העבה למעלה — כמו שרואים את הגיטרה כשמסתכלים עליה למטה.</p>
  </section>
