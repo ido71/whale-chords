@@ -68,6 +68,8 @@ body.camon #cam{padding-top:8px}body.camon #cam .ctl{margin:4px 0}
 .tunepic{display:block;width:100%;max-width:560px;margin:4px 0 8px;direction:ltr;color:var(--ink)}
 .steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
 .legend{margin:8px 0;font-size:15px}
+.howto{background:var(--panel);border:1.5px solid var(--rule);border-radius:14px;padding:10px 14px;margin:10px 0}
+.howto summary{font-weight:600;font-size:16px}.howto svg{display:block;width:100%;max-width:600px;margin:6px auto;direction:ltr;color:var(--ink)}
 .pick{position:fixed;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--whale);padding:14px max(4vw,14px) 20px;box-shadow:0 -8px 30px #0004;z-index:5}
 .pick[hidden]{display:none}
 details{margin-top:8px}summary{cursor:pointer;min-height:32px}
@@ -131,6 +133,39 @@ details{margin-top:8px}summary{cursor:pointer;min-height:32px}
    <button id="pracPrev">→ הקודם</button><button id="pracNext">הבא ←</button>
    <label class="note"><input type="checkbox" id="pracShuffle"> סדר אקראי</label>
   </div>
+  <details class="howto" id="howto" open>
+   <summary>חדשים בגיטרה? כך קוראים את הציור</summary>
+   <svg viewBox="0 0 640 330" role="img" aria-label="הסבר לדיאגרמת האקורד G">
+    <g font-family="Heebo" fill="currentColor">
+     <rect x="170" y="70" width="200" height="7"/>
+     <g stroke="currentColor" stroke-opacity=".5" stroke-width="1.6">
+      <line x1="170" x2="370" y1="125" y2="125"/><line x1="170" x2="370" y1="180" y2="180"/><line x1="170" x2="370" y1="235" y2="235"/><line x1="170" x2="370" y1="290" y2="290"/></g>
+     <g stroke="currentColor"><line x1="170" x2="170" y1="72" y2="290" stroke-width="4"/><line x1="210" x2="210" y1="72" y2="290" stroke-width="3.4"/><line x1="250" x2="250" y1="72" y2="290" stroke-width="2.8"/>
+      <line x1="290" x2="290" y1="72" y2="290" stroke-width="2.2"/><line x1="330" x2="330" y1="72" y2="290" stroke-width="1.7"/><line x1="370" x2="370" y1="72" y2="290" stroke-width="1.2"/></g>
+     <g fill="none" stroke="currentColor" stroke-width="2"><circle cx="250" cy="52" r="8"/><circle cx="290" cy="52" r="8"/><circle cx="330" cy="52" r="8"/></g>
+     <g fill="#ff6b4a"><circle cx="210" cy="152" r="15"/><circle cx="170" cy="207" r="15"/><circle cx="370" cy="207" r="15"/></g>
+     <g fill="#fff" font-weight="700" font-size="16" text-anchor="middle"><text x="210" y="158">1</text><text x="170" y="213">2</text><text x="370" y="213">3</text></g>
+     <g font-size="13" text-anchor="middle" fill-opacity=".75"><text x="170" y="312">6</text><text x="210" y="312">5</text><text x="250" y="312">4</text><text x="290" y="312">3</text><text x="330" y="312">2</text><text x="370" y="312">1</text></g>
+     <g font-size="14" text-anchor="end">
+      <text x="150" y="106">שריג 1</text><text x="150" y="157">שריג 2</text><text x="150" y="212">שריג 3</text><text x="150" y="267">שריג 4</text>
+      <text x="150" y="326" fill-opacity=".75">מיתר 6 = העבה</text></g>
+     <g font-size="14" text-anchor="start">
+      <text x="400" y="57">○ = פורטים פתוח, בלי ללחוץ</text>
+      <text x="400" y="80">קו עבה = תחילת הצוואר</text>
+      <text x="400" y="157">● = לוחצים כאן</text>
+      <text x="400" y="178">המספר = איזו אצבע</text>
+      <text x="400" y="326" fill-opacity=".75">מיתר 1 = הדק</text></g>
+    </g>
+   </svg>
+   <ul class="steps">
+    <li><b>הציור הוא צוואר הגיטרה בעמידה</b>, כאילו מחזיקים את הגיטרה מולכם והראש שלה למעלה.</li>
+    <li><b>הקווים לגובה הם 6 המיתרים.</b> משמאל המיתר העבה (6), מימין הדק (1).</li>
+    <li><b>הקו העבה למעלה</b> הוא תחילת הצוואר. כל ריבוע מתחתיו הוא שריג אחד: שריג 1, 2, 3…</li>
+    <li><b>עיגול כתום עם מספר</b>: לוחצים שם על המיתר, בתוך הריבוע ולא על הקו, עם האצבע שבמספר: <b>1 מורה · 2 אמה · 3 קמיצה · 4 זרת</b>.</li>
+    <li><b>○ מעל מיתר</b>: הוא מצלצל פתוח, בלי לחיצה. <b>✕</b>: לא פורטים עליו.</li>
+    <li><b>באקורד G:</b> אמה על המיתר העבה בשריג 3, מורה על מיתר 5 בשריג 2, קמיצה על המיתר הדק בשריג 3. ואז פורטים על כל ששת המיתרים.</li>
+   </ul>
+  </details>
   <p class="legend"><b>המספרים בעיגולים הם האצבעות:</b> 1 מורה · 2 אמה · 3 קמיצה · 4 זרת. עיגול ריק למעלה = מיתר פתוח, ✕ = לא פורטים על המיתר. פס = אצבע אחת לוחצת על כמה מיתרים.</p>
   <p class="note">שלוש פריטות נכונות ברצף מעבירות לאקורד הבא. פרטו פעם אחת, חכו לתשובה, ואז שוב.</p>
  </section>
@@ -825,6 +860,8 @@ $('pracChips').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) 
   T.streak = 0; T.fb = null; render(); };
 const pracMove = d => { if (S.shuffle && S.pracSel.length > 1) { let n; do n = Math.floor(Math.random() * S.pracSel.length); while (n === S.pracI % S.pracSel.length); S.pracI = n; } else S.pracI += d; T.streak = 0; T.fb = null; render(); };
 $('pracNext').onclick = () => pracMove(1); $('pracPrev').onclick = () => pracMove(-1);
+$('howto').ontoggle = e => store.set('howto', $('howto').open);
+if (store.get('howto', true) === false) $('howto').open = false;
 $('pracShuffle').onchange = e => { S.shuffle = e.target.checked; render(); };
 const songMove = d => { S.songI += d; T.fb = null; render(); };
 $('sNext').onclick = () => songMove(1); $('sPrev').onclick = () => songMove(-1);
