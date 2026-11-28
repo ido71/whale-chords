@@ -61,6 +61,8 @@ input[type=text]{min-height:44px;border-radius:12px;border:1.5px solid var(--rul
 .camwrap{position:relative;max-width:720px;margin:8px auto 0;border-radius:14px;overflow:hidden;background:#000}
 .camwrap video{display:block;width:100%;height:auto}.camwrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #camMsg.step{color:var(--ink);font-weight:600;font-size:16px}
+.tunepic{display:block;width:100%;max-width:560px;margin:4px 0 8px;direction:ltr;color:var(--ink)}
+.steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
 .pick{position:fixed;inset:auto 0 0 0;background:var(--panel);border-top:2px solid var(--whale);padding:14px max(4vw,14px) 20px;box-shadow:0 -8px 30px #0004;z-index:5}
 .pick[hidden]{display:none}
 details{margin-top:8px}summary{cursor:pointer;min-height:32px}
@@ -159,9 +161,24 @@ details{margin-top:8px}summary{cursor:pointer;min-height:32px}
  </section>
 
  <section id="p-tune" hidden>
-  <h2>טיונר</h2>
-  <p class="note">פרטו מיתר אחד בכל פעם. המחוג במרכז והמסך ירוק: המיתר מכוון. 6 = E נמוך, 1 = E גבוה.</p>
-  <div class="ctl"><span class="note">כיוון רגיל:</span> <span class="chips"><span class="chip">E2</span><span class="chip">A2</span><span class="chip">D3</span><span class="chip">G3</span><span class="chip">B3</span><span class="chip">E4</span></span></div>
+  <h2>טיונר: בלי אצבעות</h2>
+  <svg viewBox="0 0 560 150" class="tunepic" role="img" aria-label="שישה מיתרים פתוחים, בלי אצבעות על הצוואר">
+   <rect x="10" y="14" width="420" height="122" rx="6" fill="#c9a27a"/><rect x="424" y="10" width="12" height="130" fill="#f3efe6"/>
+   <g stroke="#8a6a4a" stroke-width="2"><line x1="340" x2="340" y1="14" y2="136"/><line x1="255" x2="255" y1="14" y2="136"/><line x1="175" x2="175" y1="14" y2="136"/><line x1="100" x2="100" y1="14" y2="136"/></g>
+   <g stroke="#e8e8e8">
+    <line x1="0" x2="470" y1="28" y2="28" stroke-width="3.4"/><line x1="0" x2="470" y1="49" y2="49" stroke-width="2.9"/><line x1="0" x2="470" y1="70" y2="70" stroke-width="2.4"/>
+    <line x1="0" x2="470" y1="91" y2="91" stroke-width="1.9"/><line x1="0" x2="470" y1="112" y2="112" stroke-width="1.5"/><line x1="0" x2="470" y1="132" y2="132" stroke-width="1.2"/></g>
+   <g font-family="Heebo" font-size="13" fill="currentColor">
+    <text x="478" y="32">6 · E עבה</text><text x="478" y="53">5 · A</text><text x="478" y="74">4 · D</text><text x="478" y="95">3 · G</text><text x="478" y="116">2 · B</text><text x="478" y="136">1 · E דק</text></g>
+   <text x="220" y="80" font-family="Heebo" font-size="17" font-weight="700" fill="#5b3b1d" text-anchor="middle" direction="rtl">לא לוחצים כאן</text>
+  </svg>
+  <ol class="steps">
+   <li>לא שמים אף אצבע על הצוואר. פורטים <b>מיתר אחד</b> פתוח ונותנים לו לצלצל.</li>
+   <li>מתחילים מהמיתר העבה (6, E נמוך) ומתקדמים עד הדק (1, E גבוה).</li>
+   <li>הלוויתן מראה את התו ואת המיתר. <b>ירוק</b> = מכוון, עוברים למיתר הבא.</li>
+   <li><b>«נמוך»</b>: מסובבים את הכפתור של המיתר בראש הגיטרה כדי להדק אותו, והצליל עולה. <b>«גבוה»</b>: משחררים מעט. מסובבים לאט ופורטים שוב.</li>
+  </ol>
+  <p class="note">התוצאה האחרונה נשארת על המסך עד הפריטה הבאה.</p>
  </section>
 
  <section>
@@ -669,12 +686,23 @@ function screen() {
   if (S.mode === 'tune') {
     const t = T.tuner;
     const inTune = t && Math.abs(t.cents) < 5;
-    const nx = 384 + (t ? Math.max(-50, Math.min(50, t.cents)) : 0) * 2.2;
-    body = T_(384, 168, 54, '#fff', t ? t.note : '—', 'text-anchor="middle" font-weight="700" font-family="Rubik"') +
-      T_(384, 128, 13, '#9fb6c6', t ? 'מיתר ' + t.string + ' · ' + t.freq.toFixed(1) + ' Hz' : 'פרטו מיתר אחד', 'text-anchor="middle"') +
-      `<line x1="274" x2="494" y1="192" y2="192" stroke="#3b5a6f" stroke-width="2"/><line x1="384" x2="384" y1="182" y2="202" stroke="#9fb6c6" stroke-width="2"/>` +
-      (t ? `<circle cx="${nx}" cy="192" r="8" fill="${inTune ? '#1f9a60' : '#ff6b4a'}"/>` : '');
-    T.fb = t ? { ok: inTune, t: inTune ? '✓ מכוון' : (t.cents < 0 ? 'נמוך ' : 'גבוה ') + Math.abs(t.cents).toFixed(0) + ' סנט — ' + (t.cents < 0 ? 'הדק' : 'שחרר') } : null;
+    const nx = 292 + (t ? Math.max(-50, Math.min(50, t.cents)) : 0) * 1.7;
+    // left: the note and the needle; right: six open strings, the one heard in colour
+    const names = ['E', 'A', 'D', 'G', 'B', 'E'];
+    let strings = '';
+    for (let i = 0; i < 6; i++) {
+      const x = 468 + i * 18, on = t && t.string === 6 - i, col = on ? (inTune ? '#1f9a60' : '#ff6b4a') : '#a9c0cf';
+      strings += `<circle cx="${x}" cy="124" r="4.5" fill="none" stroke="${on ? col : '#e6eef3'}" stroke-width="1.5"/>` +
+        `<line x1="${x}" x2="${x}" y1="134" y2="196" stroke="${col}" stroke-width="${on ? 4 : 2.2 - i * 0.25}"/>` +
+        `<text x="${x}" y="210" font-size="11" fill="${on ? col : '#9fb6c6'}" font-family="Heebo" text-anchor="middle" font-weight="${on ? 700 : 400}">${names[i]}</text>`;
+    }
+    strings += `<rect x="460" y="132" width="106" height="4" fill="#e6eef3"/>`;
+    body = T_(292, 170, 50, '#fff', t ? t.note : '—', 'text-anchor="middle" font-weight="700" font-family="Rubik"') +
+      T_(292, 126, 13, '#9fb6c6', t ? 'מיתר ' + t.string + ' · ' + t.freq.toFixed(1) + ' Hz' : 'מיתר פתוח, בלי אצבעות', 'text-anchor="middle"') +
+      `<line x1="207" x2="377" y1="192" y2="192" stroke="#3b5a6f" stroke-width="2"/><line x1="292" x2="292" y1="182" y2="202" stroke="#9fb6c6" stroke-width="2"/>` +
+      (t ? `<circle cx="${nx}" cy="192" r="8" fill="${inTune ? '#1f9a60' : '#ff6b4a'}"/>` : '') + strings;
+    T.fb = t ? { ok: inTune, t: inTune ? '✓ מיתר ' + t.string + ' מכוון' : (t.cents < 0 ? 'נמוך ' : 'גבוה ') + Math.abs(t.cents).toFixed(0) + ' סנט — ' + (t.cents < 0 ? 'הדקו את הכפתור (הצליל יעלה)' : 'שחררו את הכפתור (הצליל ירד)') } : null;
+    if (!t && T.listening) T.fb = { ok: true, t: 'פרטו מיתר אחד פתוח — בלי אצבעות' };
   } else if (S.mode === 'free') {
     const h = T.heard;
     const sh = h ? E.fingering(h.chord) : null;
@@ -854,7 +882,7 @@ function push16(x) {
   for (let i = 0; i < x.length; i++) ring[(total + i) % RING] = x[i] * S.gain;
   const start = total; total += x.length;
   let ss = 0; for (let i = 0; i < x.length; i++) ss += (x[i] * S.gain) ** 2; $('lvl').style.width = Math.min(100, Math.sqrt(ss / x.length) * 400) + '%';
-  if (S.mode === 'tune') { if (total - lastTune > SR * 0.08) { lastTune = total; T.tuner = E.tune(at(total - P.nfft_full, P.nfft_full)); screen(); } return; }
+  if (S.mode === 'tune') { if (total - lastTune > SR * 0.08) { lastTune = total; const r = E.tune(at(total - P.nfft_full, P.nfft_full)); if (r) { T.tuner = r; screen(); } } return; }
   const blk = new Float64Array(x.length); for (let i = 0; i < x.length; i++) blk[i] = ring[(start + i) % RING];
   for (const o of tracker.feed(blk)) pending.push({ o, fast: false });
   while (pending.length) {
@@ -871,7 +899,7 @@ async function start() {
   ctx = new AC(); await ctx.resume();
   const src = ctx.createMediaStreamSource(stream);
   const rs = makeResampler(ctx.sampleRate);
-  tracker = new E.OnsetTracker(); pending.length = 0;
+  tracker = new E.OnsetTracker(); pending.length = 0; T.fb = null; T.tuner = null; T.heard = null;
   proc = ctx.createScriptProcessor(2048, 1, 1);
   proc.onaudioprocess = e => push16(rs(e.inputBuffer.getChannelData(0)));
   const mute = ctx.createGain(); mute.gain.value = 0;
